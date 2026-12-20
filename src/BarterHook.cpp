@@ -1,15 +1,14 @@
 #include "BarterHook.h"
 
 #include "BarterMenuState.h"
-#include "Localization.h"
+#include "ItemLock.h"
+#include "MenuCallbacks.h"
+#include "Settings.h"
 
 namespace BarterHook
 {
 	namespace
 	{
-		using CallbackFn = RE::FxDelegateHandler::CallbackFn;
-		using CallbackProcessor = RE::FxDelegateHandler::CallbackProcessor;
-
 		// Engine callback called by the barter menu SWF (vanilla and SkyUI) to commit a transaction.
 		// Arguments: amount, unit price, isViewingVendorItems
 		constexpr std::string_view ITEM_SELECT = "ItemSelect";
@@ -19,19 +18,23 @@ namespace BarterHook
 		constexpr auto ON_ITEM_SELECT = "onItemSelect";
 		constexpr auto ORIGINAL_ON_ITEM_SELECT = "dontSellItOnItemSelect";
 
-		CallbackFn* originalItemSelect = nullptr;
+		MenuCallbacks::CallbackFn* originalItemSelect = nullptr;
 
 		// Must be called during a sale. Returns true, after notifying the player, if the item is locked
 		bool TryBlockSale(RE::BarterMenu* a_menu)
 		{
-			// True as soon as one item of the stack is favorited: the whole stack is locked
+			if (!Settings::Get().lockBarter) {
+				return false;
+			}
+
+			// True as soon as one item of the stack is in favorites: the whole stack is locked
 			const auto entry = BarterMenuState::GetSelectedEntry(a_menu);
 			if (!entry || !entry->IsFavorited()) {
 				return false;
 			}
 
-			logs::debug("Blocked the sale of a favorited item");
-			RE::SendHUDMessage::ShowHUDMessage(Localization::GetLockedMessage().c_str());
+			logs::debug("Blocked the sale of a favorite item");
+			ItemLock::NotifyItemLocked();
 			return true;
 		}
 
@@ -84,30 +87,6 @@ namespace BarterHook
 			}
 		}
 
-		// Forwards every callback to the engine, swapping ItemSelect for ours
-		class Processor : public CallbackProcessor
-		{
-		public:
-			explicit Processor(CallbackProcessor* a_inner) :
-				inner(a_inner)
-			{}
-
-			void Process(const RE::GString& a_methodName, CallbackFn* a_method) override
-			{
-				if (a_method && ITEM_SELECT == a_methodName.c_str()) {
-					originalItemSelect = a_method;
-					a_method = ItemSelect;
-					found = true;
-				}
-				inner->Process(a_methodName, a_method);
-			}
-
-			bool found{ false };
-
-		private:
-			CallbackProcessor* inner;
-		};
-
 		// The menu registers its callbacks each time it opens, the result is only logged once
 		void LogHookResultOnce(bool a_found)
 		{
@@ -128,11 +107,14 @@ namespace BarterHook
 		// where the menu registers its Scaleform callbacks, to intercept ItemSelect.
 		struct Accept
 		{
-			static void thunk(RE::BarterMenu* a_this, CallbackProcessor* a_processor)
+			static void thunk(RE::BarterMenu* a_this, MenuCallbacks::CallbackProcessor* a_processor)
 			{
-				Processor processor{ a_processor };
+				static constexpr std::array replacements{
+					MenuCallbacks::Replacement{ ITEM_SELECT, ItemSelect, std::addressof(originalItemSelect) }
+				};
+				MenuCallbacks::Processor processor{ a_processor, replacements };
 				func(a_this, std::addressof(processor));
-				LogHookResultOnce(processor.found);
+				LogHookResultOnce(originalItemSelect != nullptr);
 			}
 
 			static inline REL::Relocation<decltype(thunk)> func;

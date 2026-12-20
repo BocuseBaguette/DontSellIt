@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<fomod>
+	<Name>Don't Sell It</Name>
+	<Author>BocuseBaguette</Author>
+	<Version>1.1.0</Version>
+	<Description>Favorite items cannot be sold. Optional locks also protect them in the crafting menus.</Description>
+</fomod>

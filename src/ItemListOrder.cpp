@@ -38,7 +38,7 @@ namespace ItemListOrder
 		// Hooks the two calls to the name comparator (Address Library ID: SE 50932, AE 51809) in the sort
 		// shared by the inventory and barter menus (SE 50022, AE 50968). The engine orders the rows by
 		// name, form ID, then address of the row in memory: as every refresh allocates new rows, identical
-		// items were shuffled each time one of them was favorited. The last criterion is replaced by the
+		// items were shuffled each time one of them was added to favorites. The last criterion is replaced by the
 		// item's own data, which outlives the rows.
 		// Comparator identified thanks to jiayev's InventoryRefreshFix (GPL-3.0).
 		struct CompareNames

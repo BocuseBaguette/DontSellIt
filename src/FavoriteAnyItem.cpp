@@ -24,7 +24,7 @@ namespace FavoriteAnyItem
 		}
 
 		// Replaces FavoritesManager::CanBeFavorited (Address Library ID: SE 50944, AE 51821),
-		// which rejects most non-equippable items, so that any inventory item can be favorited.
+		// which rejects most non-equippable items, so that any inventory item can be added to favorites.
 		// Target function identified thanks to powerofthree's Favorite Misc Items (GPL-3.0).
 		bool AcceptAnyItem(RE::TESForm* a_form)
 		{

@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
+	<moduleName>Don't Sell It</moduleName>
+	<requiredInstallFiles>
+		<folder source="00 Core" destination="" />
+	</requiredInstallFiles>
+	<installSteps order="Explicit">
+		<installStep name="MCM">
+			<optionalFileGroups order="Explicit">
+				<group name="Do you use MCM?" type="SelectExactlyOne">
+					<plugins order="Explicit">
+						<plugin name="Yes (SkyUI + MCM Helper)">
+							<description>Adds a page to the MCM, where the settings can be changed while playing. Installs a small plugin, DontSellIt.esp (ESL-flagged). Requires SkyUI and MCM Helper.</description>
+							<files>
+								<folder source="01 MCM" destination="" />
+							</files>
+							<conditionFlags>
+								<flag name="MCM">Yes</flag>
+							</conditionFlags>
+							<typeDescriptor>
+								<dependencyType>
+									<defaultType name="Optional" />
+									<patterns>
+										<pattern>
+											<dependencies operator="And">
+												<dependencies operator="Or">
+													<fileDependency file="SkyUI_SE.esp" state="Active" />
+													<fileDependency file="SkyUI_SE.esp" state="Inactive" />
+												</dependencies>
+												<dependencies operator="Or">
+													<fileDependency file="MCMHelper.esp" state="Active" />
+													<fileDependency file="MCMHelper.esp" state="Inactive" />
+												</dependencies>
+											</dependencies>
+											<type name="Recommended" />
+										</pattern>
+									</patterns>
+								</dependencyType>
+							</typeDescriptor>
+						</plugin>
+						<plugin name="No">
+							<description>No plugin is installed. The settings are chosen on the next page. To change them later, use Reinstall in Vortex or MO2 to run this installer again.</description>
+							<files>
+								<file source="03 Installer settings/SKSE/Plugins/DontSellIt/Settings/00 All off.ini" destination="SKSE/Plugins/DontSellIt/Settings/00 All off.ini" />
+							</files>
+							<conditionFlags>
+								<flag name="MCM">No</flag>
+							</conditionFlags>
+							<typeDescriptor>
+								<dependencyType>
+									<defaultType name="Recommended" />
+									<patterns>
+										<pattern>
+											<dependencies operator="And">
+												<dependencies operator="Or">
+													<fileDependency file="SkyUI_SE.esp" state="Active" />
+													<fileDependency file="SkyUI_SE.esp" state="Inactive" />
+												</dependencies>
+												<dependencies operator="Or">
+													<fileDependency file="MCMHelper.esp" state="Active" />
+													<fileDependency file="MCMHelper.esp" state="Inactive" />
+												</dependencies>
+											</dependencies>
+											<type name="Optional" />
+										</pattern>
+									</patterns>
+								</dependencyType>
+							</typeDescriptor>
+						</plugin>
+					</plugins>
+				</group>
+			</optionalFileGroups>
+		</installStep>
+		<installStep name="Settings">
+			<visible>
+				<flagDependency flag="MCM" value="No" />
+			</visible>
+			<optionalFileGroups order="Explicit">
+				<group name="Locks for favorite items" type="SelectAny">
+					<plugins order="Explicit">
+						<plugin name="Selling">
+							<description>Favorite items cannot be sold. To change it later, use Reinstall in Vortex or MO2 to run this installer again.</description>
+							<files>
+								<file source="03 Installer settings/SKSE/Plugins/DontSellIt/Settings/bEnabled.ini" destination="SKSE/Plugins/DontSellIt/Settings/bEnabled.ini" />
+							</files>
+							<typeDescriptor>
+								<type name="Recommended" />
+							</typeDescriptor>
+						</plugin>
+						<plugin name="Forge">
+							<description>A recipe that uses a favorite material cannot be crafted. Also applies to the Skyforge and to the stations added by mods that are not recognized. To change it later, use Reinstall in Vortex or MO2 to run this installer again.</description>
+							<files>
+								<file source="03 Installer settings/SKSE/Plugins/DontSellIt/Settings/bLockForge.ini" destination="SKSE/Plugins/DontSellIt/Settings/bLockForge.ini" />
+							</files>
+							<typeDescriptor>
+								<type name="Optional" />
+							</typeDescriptor>
+						</plugin>
+						<plugin name="Smelter">
+							<description>A recipe that uses a favorite material cannot be crafted. To change it later, use Reinstall in Vortex or MO2 to run this installer again.</description>
+							<files>
+								<file source="03 Installer settings/SKSE/Plugins/DontSellIt/Settings/bLockSmelter.ini" destination="SKSE/Plugins/DontSellIt/Settings/bLockSmelter.ini" />
+							</files>
+							<typeDescriptor>
+								<type name="Optional" />
+							</typeDescriptor>
+						</plugin>
+						<plugin name="Tanning rack">
+							<description>A recipe that uses a favorite material cannot be crafted. To change it later, use Reinstall in Vortex or MO2 to run this installer again.</description>
+							<files>
+								<file source="03 Installer settings/SKSE/Plugins/DontSellIt/Settings/bLockTanningRack.ini" destination="SKSE/Plugins/DontSellIt/Settings/bLockTanningRack.ini" />
+							</files>
+							<typeDescriptor>
+								<type name="Optional" />
+							</typeDescriptor>
+						</plugin>
+						<plugin name="Cooking pot">
+							<description>A recipe that uses a favorite material cannot be cooked. Also applies to ovens, spits, campfires and similar stations. To change it later, use Reinstall in Vortex or MO2 to run this installer again.</description>
+							<files>
+								<file source="03 Installer settings/SKSE/Plugins/DontSellIt/Settings/bLockCookingPot.ini" destination="SKSE/Plugins/DontSellIt/Settings/bLockCookingPot.ini" />
+							</files>
+							<typeDescriptor>
+								<type name="Optional" />
+							</typeDescriptor>
+						</plugin>
+						<plugin name="Grindstone">
+							<description>Favorite items cannot be improved, and an improvement that uses a favorite material cannot be made. To change it later, use Reinstall in Vortex or MO2 to run this installer again.</description>
+							<files>
+								<file source="03 Installer settings/SKSE/Plugins/DontSellIt/Settings/bLockGrindstone.ini" destination="SKSE/Plugins/DontSellIt/Settings/bLockGrindstone.ini" />
+							</files>
+							<typeDescriptor>
+								<type name="Optional" />
+							</typeDescriptor>
+						</plugin>
+						<plugin name="Armor workbench">
+							<description>Favorite items cannot be improved, and an improvement that uses a favorite material cannot be made. To change it later, use Reinstall in Vortex or MO2 to run this installer again.</description>
+							<files>
+								<file source="03 Installer settings/SKSE/Plugins/DontSellIt/Settings/bLockArmorWorkbench.ini" destination="SKSE/Plugins/DontSellIt/Settings/bLockArmorWorkbench.ini" />
+							</files>
+							<typeDescriptor>
+								<type name="Optional" />
+							</typeDescriptor>
+						</plugin>
+						<plugin name="Enchanting">
+							<description>Favorite items cannot be disenchanted or enchanted, and favorite soul gems cannot be used. To change it later, use Reinstall in Vortex or MO2 to run this installer again.</description>
+							<files>
+								<file source="03 Installer settings/SKSE/Plugins/DontSellIt/Settings/bLockEnchanting.ini" destination="SKSE/Plugins/DontSellIt/Settings/bLockEnchanting.ini" />
+							</files>
+							<typeDescriptor>
+								<type name="Optional" />
+							</typeDescriptor>
+						</plugin>
+						<plugin name="Alchemy">
+							<description>Favorite ingredients cannot be selected. To change it later, use Reinstall in Vortex or MO2 to run this installer again.</description>
+							<files>
+								<file source="03 Installer settings/SKSE/Plugins/DontSellIt/Settings/bLockAlchemy.ini" destination="SKSE/Plugins/DontSellIt/Settings/bLockAlchemy.ini" />
+							</files>
+							<typeDescriptor>
+								<type name="Optional" />
+							</typeDescriptor>
+						</plugin>
+					</plugins>
+				</group>
+				<group name="Options" type="SelectAny">
+					<plugins order="Explicit">
+						<plugin name="Favorite any item">
+							<description>Any item can be added to favorites. Those that could not be added to favorites in the original game are not listed in the favorites menu. To change it later, use Reinstall in Vortex or MO2 to run this installer again.</description>
+							<files>
+								<file source="03 Installer settings/SKSE/Plugins/DontSellIt/Settings/bFavoriteAnyItem.ini" destination="SKSE/Plugins/DontSellIt/Settings/bFavoriteAnyItem.ini" />
+							</files>
+							<typeDescriptor>
+								<type name="Recommended" />
+							</typeDescriptor>
+						</plugin>
+						<plugin name="Favorite key when trading">
+							<description>The favorite key of the inventory also works on your own items when trading. To change it later, use Reinstall in Vortex or MO2 to run this installer again.</description>
+							<files>
+								<file source="03 Installer settings/SKSE/Plugins/DontSellIt/Settings/bBarterFavoriteKey.ini" destination="SKSE/Plugins/DontSellIt/Settings/bBarterFavoriteKey.ini" />
+							</files>
+							<typeDescriptor>
+								<type name="Recommended" />
+							</typeDescriptor>
+						</plugin>
+						<plugin name="Favorite key when crafting">
+							<description>The favorite key of the inventory also works at the grindstone, the armor workbench, the enchanting table and the alchemy lab. To change it later, use Reinstall in Vortex or MO2 to run this installer again.</description>
+							<files>
+								<file source="03 Installer settings/SKSE/Plugins/DontSellIt/Settings/bCraftingFavoriteKey.ini" destination="SKSE/Plugins/DontSellIt/Settings/bCraftingFavoriteKey.ini" />
+							</files>
+							<typeDescriptor>
+								<type name="Recommended" />
+							</typeDescriptor>
+						</plugin>
+						<plugin name="Stable item order">
+							<description>Identical items keep their row when one of them is added to favorites. Turn off in case of conflict with another mod. To change it later, use Reinstall in Vortex or MO2 to run this installer again.</description>
+							<files>
+								<file source="03 Installer settings/SKSE/Plugins/DontSellIt/Settings/bFixItemOrder.ini" destination="SKSE/Plugins/DontSellIt/Settings/bFixItemOrder.ini" />
+							</files>
+							<typeDescriptor>
+								<type name="Recommended" />
+							</typeDescriptor>
+						</plugin>
+					</plugins>
+				</group>
+				<group name="Troubleshooting" type="SelectAny">
+					<plugins order="Explicit">
+						<plugin name="Detailed log">
+							<description>Writes detailed information to DontSellIt.log, for troubleshooting. To change it later, use Reinstall in Vortex or MO2 to run this installer again.</description>
+							<files>
+								<file source="03 Installer settings/SKSE/Plugins/DontSellIt/Settings/bDebugLog.ini" destination="SKSE/Plugins/DontSellIt/Settings/bDebugLog.ini" />
+							</files>
+							<typeDescriptor>
+								<type name="Optional" />
+							</typeDescriptor>
+						</plugin>
+					</plugins>
+				</group>
+			</optionalFileGroups>
+		</installStep>
+		<installStep name="Settings (in the MCM)">
+			<visible>
+				<flagDependency flag="MCM" value="Yes" />
+			</visible>
+			<optionalFileGroups order="Explicit">
+				<group name="Locks for favorite items" type="SelectAny">
+					<plugins order="Explicit">
+						<plugin name="Selling">
+							<description>Favorite items cannot be sold. Set this option in the MCM.</description>
+							<files />
+							<typeDescriptor>
+								<type name="NotUsable" />
+							</typeDescriptor>
+						</plugin>
+						<plugin name="Forge">
+							<description>A recipe that uses a favorite material cannot be crafted. Also applies to the Skyforge and to the stations added by mods that are not recognized. Set this option in the MCM.</description>
+							<files />
+							<typeDescriptor>
+								<type name="NotUsable" />
+							</typeDescriptor>
+						</plugin>
+						<plugin name="Smelter">
+							<description>A recipe that uses a favorite material cannot be crafted. Set this option in the MCM.</description>
+							<files />
+							<typeDescriptor>
+								<type name="NotUsable" />
+							</typeDescriptor>
+						</plugin>
+						<plugin name="Tanning rack">
+							<description>A recipe that uses a favorite material cannot be crafted. Set this option in the MCM.</description>
+							<files />
+							<typeDescriptor>
+								<type name="NotUsable" />
+							</typeDescriptor>
+						</plugin>
+						<plugin name="Cooking pot">
+							<description>A recipe that uses a favorite material cannot be cooked. Also applies to ovens, spits, campfires and similar stations. Set this option in the MCM.</description>
+							<files />
+							<typeDescriptor>
+								<type name="NotUsable" />
+							</typeDescriptor>
+						</plugin>
+						<plugin name="Grindstone">
+							<description>Favorite items cannot be improved, and an improvement that uses a favorite material cannot be made. Set this option in the MCM.</description>
+							<files />
+							<typeDescriptor>
+								<type name="NotUsable" />
+							</typeDescriptor>
+						</plugin>
+						<plugin name="Armor workbench">
+							<description>Favorite items cannot be improved, and an improvement that uses a favorite material cannot be made. Set this option in the MCM.</description>
+							<files />
+							<typeDescriptor>
+								<type name="NotUsable" />
+							</typeDescriptor>
+						</plugin>
+						<plugin name="Enchanting">
+							<description>Favorite items cannot be disenchanted or enchanted, and favorite soul gems cannot be used. Set this option in the MCM.</description>
+							<files />
+							<typeDescriptor>
+								<type name="NotUsable" />
+							</typeDescriptor>
+						</plugin>
+						<plugin name="Alchemy">
+							<description>Favorite ingredients cannot be selected. Set this option in the MCM.</description>
+							<files />
+							<typeDescriptor>
+								<type name="NotUsable" />
+							</typeDescriptor>
+						</plugin>
+					</plugins>
+				</group>
+				<group name="Options" type="SelectAny">
+					<plugins order="Explicit">
+						<plugin name="Favorite any item">
+							<description>Any item can be added to favorites. Those that could not be added to favorites in the original game are not listed in the favorites menu. Set this option in the MCM.</description>
+							<files />
+							<typeDescriptor>
+								<type name="NotUsable" />
+							</typeDescriptor>
+						</plugin>
+						<plugin name="Favorite key when trading">
+							<description>The favorite key of the inventory also works on your own items when trading. Set this option in the MCM.</description>
+							<files />
+							<typeDescriptor>
+								<type name="NotUsable" />
+							</typeDescriptor>
+						</plugin>
+						<plugin name="Favorite key when crafting">
+							<description>The favorite key of the inventory also works at the grindstone, the armor workbench, the enchanting table and the alchemy lab. Set this option in the MCM.</description>
+							<files />
+							<typeDescriptor>
+								<type name="NotUsable" />
+							</typeDescriptor>
+						</plugin>
+						<plugin name="Stable item order">
+							<description>Identical items keep their row when one of them is added to favorites. Turn off in case of conflict with another mod. Set this option in the MCM.</description>
+							<files />
+							<typeDescriptor>
+								<type name="NotUsable" />
+							</typeDescriptor>
+						</plugin>
+					</plugins>
+				</group>
+				<group name="Troubleshooting" type="SelectAny">
+					<plugins order="Explicit">
+						<plugin name="Detailed log">
+							<description>Writes detailed information to DontSellIt.log, for troubleshooting. Set this option in the MCM.</description>
+							<files />
+							<typeDescriptor>
+								<type name="NotUsable" />
+							</typeDescriptor>
+						</plugin>
+					</plugins>
+				</group>
+			</optionalFileGroups>
+		</installStep>
+		<installStep name="Patches">
+			<optionalFileGroups order="Explicit">
+				<group name="Patches" type="SelectAny">
+					<plugins order="Explicit">
+						<plugin name="Undeath patch">
+							<description>Only for Undeath. Its necromantic enchanting table follows the Enchanting lock instead of the Forge lock. Selected automatically when Undeath.esp is found.</description>
+							<files>
+								<folder source="10 Undeath patch" destination="" />
+							</files>
+							<typeDescriptor>
+								<dependencyType>
+									<defaultType name="Optional" />
+									<patterns>
+										<pattern>
+											<dependencies operator="Or">
+												<fileDependency file="Undeath.esp" state="Active" />
+												<fileDependency file="Undeath.esp" state="Inactive" />
+											</dependencies>
+											<type name="Recommended" />
+										</pattern>
+									</patterns>
+								</dependencyType>
+							</typeDescriptor>
+						</plugin>
+					</plugins>
+				</group>
+			</optionalFileGroups>
+		</installStep>
+	</installSteps>
+</config>

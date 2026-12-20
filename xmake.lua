@@ -3,7 +3,7 @@ includes("lib/commonlibsse-ng")
 
 -- set project constants
 set_project("DontSellIt")
-set_version("1.0.0")
+set_version("1.1.0")
 set_license("GPL-3.0")
 set_languages("c++23")
 set_warnings("allextra")
@@ -18,7 +18,7 @@ target("DontSellIt")
     add_rules("commonlibsse-ng.plugin", {
         name = "DontSellIt",
         author = "BocuseBaguette",
-        description = "Prevents favorited items from being sold"
+        description = "Prevents favorite items from being sold or consumed by crafting"
     })
 
     -- add src files

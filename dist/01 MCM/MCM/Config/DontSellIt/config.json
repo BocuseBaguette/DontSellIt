@@ -1,0 +1,147 @@
+{
+  "modName": "DontSellIt",
+  "displayName": "Don't Sell It",
+  "minMcmVersion": 1,
+  "cursorFillMode": "topToBottom",
+  "content": [
+    {
+      "type": "header",
+      "text": "$DontSellIt_LocksHeader"
+    },
+    {
+      "id": "bEnabled:General",
+      "type": "toggle",
+      "text": "$DontSellIt_Barter",
+      "help": "$DontSellIt_Barter_Help",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      }
+    },
+    {
+      "id": "bLockForge:General",
+      "type": "toggle",
+      "text": "$DontSellIt_Forge",
+      "help": "$DontSellIt_Recipe_Help",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      }
+    },
+    {
+      "id": "bLockSmelter:General",
+      "type": "toggle",
+      "text": "$DontSellIt_Smelter",
+      "help": "$DontSellIt_Recipe_Help",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      }
+    },
+    {
+      "id": "bLockTanningRack:General",
+      "type": "toggle",
+      "text": "$DontSellIt_TanningRack",
+      "help": "$DontSellIt_Recipe_Help",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      }
+    },
+    {
+      "id": "bLockCookingPot:General",
+      "type": "toggle",
+      "text": "$DontSellIt_CookingPot",
+      "help": "$DontSellIt_Recipe_Help",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      }
+    },
+    {
+      "id": "bLockGrindstone:General",
+      "type": "toggle",
+      "text": "$DontSellIt_Grindstone",
+      "help": "$DontSellIt_Tempering_Help",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      }
+    },
+    {
+      "id": "bLockArmorWorkbench:General",
+      "type": "toggle",
+      "text": "$DontSellIt_ArmorWorkbench",
+      "help": "$DontSellIt_Tempering_Help",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      }
+    },
+    {
+      "id": "bLockEnchanting:General",
+      "type": "toggle",
+      "text": "$DontSellIt_Enchanting",
+      "help": "$DontSellIt_Enchanting_Help",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      }
+    },
+    {
+      "id": "bLockAlchemy:General",
+      "type": "toggle",
+      "text": "$DontSellIt_Alchemy",
+      "help": "$DontSellIt_Alchemy_Help",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      }
+    },
+    {
+      "type": "header",
+      "text": "$DontSellIt_OptionsHeader",
+      "position": 1
+    },
+    {
+      "id": "bFavoriteAnyItem:General",
+      "type": "toggle",
+      "text": "$DontSellIt_FavoriteAnyItem",
+      "help": "$DontSellIt_FavoriteAnyItem_Help",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      }
+    },
+    {
+      "id": "bBarterFavoriteKey:General",
+      "type": "toggle",
+      "text": "$DontSellIt_BarterFavoriteKey",
+      "help": "$DontSellIt_BarterFavoriteKey_Help",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      }
+    },
+    {
+      "id": "bCraftingFavoriteKey:General",
+      "type": "toggle",
+      "text": "$DontSellIt_CraftingFavoriteKey",
+      "help": "$DontSellIt_CraftingFavoriteKey_Help",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      }
+    },
+    {
+      "id": "bFixItemOrder:General",
+      "type": "toggle",
+      "text": "$DontSellIt_FixItemOrder",
+      "help": "$DontSellIt_FixItemOrder_Help",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      }
+    },
+    {
+      "type": "header",
+      "text": "$DontSellIt_TroubleshootingHeader"
+    },
+    {
+      "id": "bDebugLog:General",
+      "type": "toggle",
+      "text": "$DontSellIt_DebugLog",
+      "help": "$DontSellIt_DebugLog_Help",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      }
+    }
+  ]
+}
